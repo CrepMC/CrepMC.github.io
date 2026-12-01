@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#211a23" />
-  <meta name="description" content="Tìm bài viết và các trang dự án của CrepMC trên GitHub Pages." />
-  <title>Tìm kiếm · CrepMC</title>
+  <meta name="description" content="Find posts and project pages from CrepMC on GitHub Pages." />
+  <title>Search · CrepMC</title>
   <link rel="icon" href="/assets/images/favicon.jpg" type="image/jpeg" />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <link rel="stylesheet" href="/assets/css/search.css" />
@@ -13,18 +13,18 @@
 </head>
 
 <body class="site search-page">
-  <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
     <div class="site-frame header-inner">
-      <a class="site-brand" href="/" aria-label="CrepMC, trang chủ">
+      <a class="site-brand" href="/" aria-label="CrepMC home">
         <img src="/assets/images/favicon.jpg" alt="" width="34" height="34" />
         <span>CrepMC</span>
       </a>
-      <nav class="site-nav" aria-label="Điều hướng chính">
-        <a href="/">Trang chủ</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
         <a href="/blog/">Blog</a>
-        <a href="/Search/" aria-current="page">Tìm kiếm</a>
+        <a href="/Search/" aria-current="page">Search</a>
       </nav>
     </div>
   </header>
@@ -32,42 +32,42 @@
   <main id="main-content" tabindex="-1">
     <div class="site-frame search-frame">
       <div class="search-intro">
-        <a class="back-link" href="/">← Trang chủ</a>
-        <h1>Tìm kiếm<span aria-hidden="true">.</span></h1>
-        <p>Tìm bài viết và các trang dự án của mình trên GitHub Pages.</p>
+        <a class="back-link" href="/">← Home</a>
+        <h1>Search<span aria-hidden="true">.</span></h1>
+        <p>Find my posts and project pages on GitHub Pages.</p>
       </div>
 
-      <form id="search-form" class="search-form" action="/Search/" method="get" role="search" aria-label="Tìm kiếm toàn site">
+      <form id="search-form" class="search-form" action="/Search/" method="get" role="search" aria-label="Site search">
         <div class="search-field">
-          <label for="search-query">Từ khóa</label>
+          <label for="search-query">Keywords</label>
           <div>
             <span class="search-icon" aria-hidden="true"></span>
-            <input id="search-query" name="q" type="search" placeholder="Ví dụ: GameBot, IELTS, Ecommerce…" maxlength="120" autocomplete="off" />
+            <input id="search-query" name="q" type="search" placeholder="Try GameBot, IELTS, Ecommerce…" maxlength="120" autocomplete="off" />
           </div>
         </div>
         <div class="search-project">
-          <label for="repo-filter">Phạm vi</label>
+          <label for="repo-filter">Scope</label>
           <select id="repo-filter" name="repo" disabled>
-            <option value="">Tất cả</option>
-            <option value="@projects">Chỉ dự án</option>
+            <option value="">All pages</option>
+            <option value="@projects">Projects only</option>
           </select>
         </div>
-        <button class="site-button" id="search-submit" type="submit">Tìm kiếm</button>
+        <button class="site-button" id="search-submit" type="submit">Search</button>
       </form>
 
       <section class="search-results" aria-labelledby="results-title">
         <div class="results-heading">
-          <h2 id="results-title">Các trang đã xuất bản</h2>
+          <h2 id="results-title">Published pages</h2>
           <p id="results-status" role="status"></p>
         </div>
         <ul id="result-list" class="result-list"></ul>
         <div id="search-empty" class="search-empty" hidden>
           <p id="empty-message"></p>
-          <button type="button" class="site-button reset-search" id="reset-search" hidden>Xóa bộ lọc</button>
-          <button type="button" class="site-button reset-search" id="retry-search" hidden>Thử lại</button>
+          <button type="button" class="site-button reset-search" id="reset-search" hidden>Clear filters</button>
+          <button type="button" class="site-button reset-search" id="retry-search" hidden>Try again</button>
         </div>
-        <button class="site-button show-more" type="button" id="show-more" hidden>Hiện thêm</button>
-        <noscript><p>Bật JavaScript để tìm kiếm hoặc xem các bài viết trong <a href="/blog/">blog</a>.</p></noscript>
+        <button class="site-button show-more" type="button" id="show-more" hidden>Show more</button>
+        <noscript><p>Enable JavaScript to search, or browse the <a href="/blog/">blog</a>.</p></noscript>
       </section>
     </div>
   </main>
@@ -75,10 +75,10 @@
   <footer class="site-footer">
     <div class="site-frame footer-inner">
       <span class="footer-note">© CrepMC</span>
-      <nav aria-label="Liên kết cuối trang">
+      <nav aria-label="Footer links">
         <a href="/blog/">Blog</a>
         <a href="https://github.com/CrepMC">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://discord.com/users/969801848036917248">Discord <span aria-hidden="true">↗</span></a>
+        <a href="https://discord.com/users/983034809792233482">Discord <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </footer>

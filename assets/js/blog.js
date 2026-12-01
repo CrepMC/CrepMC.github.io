@@ -3,7 +3,7 @@ import { POSTS } from './blog-posts.js';
 (() => {
   'use strict';
 
-  /* ==================== PHẦN TỬ VÀ TRẠNG THÁI ==================== */
+  /* ==================== ELEMENTS AND STATE ==================== */
 
   const $ = selector => document.querySelector(selector);
 
@@ -21,7 +21,7 @@ import { POSTS } from './blog-posts.js';
   let current = null;
   let toastTimer;
 
-  /* ==================== LƯU TRỮ ==================== */
+  /* ==================== STORAGE ==================== */
 
   function readStorage(key) {
     try {
@@ -58,7 +58,7 @@ import { POSTS } from './blog-posts.js';
 
   const saved = initialSaved();
 
-  /* ==================== HÀM HỖ TRỢ ==================== */
+  /* ==================== HELPERS ==================== */
 
   const escapeHTML = value =>
     String(value).replace(/[&<>"']/g, character => ({
@@ -94,7 +94,7 @@ import { POSTS } from './blog-posts.js';
 
     const node = $('#toast');
 
-    // Đặt thông báo vào dialog khi đang đọc để nó luôn hiện được.
+    // Keep reader notifications visible above the dialog backdrop.
     (reader.open ? reader : document.body).append(node);
 
     node.textContent = message;
@@ -105,7 +105,7 @@ import { POSTS } from './blog-posts.js';
     }, 3200);
   }
 
-  /* ==================== MINH HỌA BẰNG CSS ==================== */
+  /* ==================== CSS ILLUSTRATIONS ==================== */
 
   function cover(post) {
     if (post.cover === 'game') {
@@ -138,12 +138,12 @@ import { POSTS } from './blog-posts.js';
     return `
       <div class="paper">
         <small>NOTE TO SELF / 001</small>
-        <p>Chưa rõ.<br />Cứ ghi lại đã.</p>
+        <p>Still figuring it out.<br />Write it down anyway.</p>
       </div>
     `;
   }
 
-  /* ==================== DANH SÁCH BÀI ==================== */
+  /* ==================== POST LIST ==================== */
 
   function render() {
     const query = normalise(search.value.trim());
@@ -167,14 +167,14 @@ import { POSTS } from './blog-posts.js';
 
     count.textContent =
       `${String(matches.length).padStart(2, '0')} / ` +
-      `${String(POSTS.length).padStart(2, '0')} BÀI VIẾT`;
+      `${String(POSTS.length).padStart(2, '0')} POSTS`;
 
     empty.hidden = matches.length > 0;
 
     $('#empty-text').textContent =
       filter === 'saved' && !saved.size
-        ? 'Nhấn “Lưu bài” ở một bài viết để tìm lại tại đây, trên trình duyệt này.'
-        : 'Thử đổi từ khóa hoặc chủ đề nhé.';
+        ? 'Save a post to find it here on this browser.'
+        : 'Try a different keyword or category.';
 
     list.innerHTML = matches.map(post => {
       const isSaved = saved.has(post.slug);
@@ -191,7 +191,7 @@ import { POSTS } from './blog-posts.js';
           <div class="post-body">
             <div class="post-meta">
               <span>${escapeHTML(post.label)}</span>
-              <span>${minutes(post)} PHÚT ĐỌC · BẢN NHÁP</span>
+              <span>${minutes(post)} MIN READ · DRAFT</span>
             </div>
 
             <h3>
@@ -206,7 +206,7 @@ import { POSTS } from './blog-posts.js';
 
             <div class="post-bottom">
               <a class="read-link" href="#bai/${post.slug}">
-                Mở trang viết
+                Read post
                 <span aria-hidden="true">↗</span>
               </a>
 
@@ -215,9 +215,9 @@ import { POSTS } from './blog-posts.js';
                 type="button"
                 data-save="${post.slug}"
                 aria-pressed="${isSaved}"
-                aria-label="${isSaved ? 'Bỏ lưu' : 'Lưu'}: ${escapeHTML(post.title)}"
+                aria-label="${isSaved ? 'Remove bookmark' : 'Save'}: ${escapeHTML(post.title)}"
               >
-                ${isSaved ? '✓ Đã lưu' : '+ Lưu bài'}
+                ${isSaved ? '✓ Saved' : '+ Save post'}
               </button>
             </div>
           </div>
@@ -226,7 +226,7 @@ import { POSTS } from './blog-posts.js';
     }).join('');
   }
 
-  /* ==================== LƯU BÀI ==================== */
+  /* ==================== BOOKMARKS ==================== */
 
   function syncSaved() {
     document.querySelectorAll('[data-save]').forEach(button => {
@@ -239,20 +239,20 @@ import { POSTS } from './blog-posts.js';
 
       button.setAttribute(
         'aria-label',
-        `${isSaved ? 'Bỏ lưu' : 'Lưu'}: ${post.title}`
+        `${isSaved ? 'Remove bookmark' : 'Save'}: ${post.title}`
       );
 
       button.textContent = isSaved
-        ? '✓ Đã lưu'
-        : '+ Lưu bài';
+        ? '✓ Saved'
+        : '+ Save post';
     });
 
     if (current) {
       const isSaved = saved.has(current.slug);
 
       $('#save-reader').textContent = isSaved
-        ? '✓ Đã lưu · Bỏ lưu'
-        : '+ Lưu bài';
+        ? '✓ Saved · Remove bookmark'
+        : '+ Save post';
 
       $('#save-reader').setAttribute(
         'aria-pressed',
@@ -289,18 +289,18 @@ import { POSTS } from './blog-posts.js';
 
     if (!persisted) {
       toast(
-        'Chỉ lưu trong phiên này vì trình duyệt đang chặn lưu trữ.'
+        'Saved for this session because browser storage is unavailable.'
       );
     } else {
       toast(
         saved.has(slug)
-          ? 'Đã lưu trên trình duyệt này.'
-          : 'Đã bỏ lưu bài viết.'
+          ? 'Saved in this browser.'
+          : 'Bookmark removed.'
       );
     }
   }
 
-  /* ==================== ĐỌC BÀI ==================== */
+  /* ==================== ARTICLE READER ==================== */
 
   function updateProgress() {
     const max = reader.scrollHeight - reader.clientHeight;
@@ -319,7 +319,7 @@ import { POSTS } from './blog-posts.js';
     article.innerHTML = `
       <div class="post-meta">
         <span>${escapeHTML(post.label)}</span>
-        <span>${minutes(post)} PHÚT ĐỌC</span>
+        <span>${minutes(post)} MIN READ</span>
       </div>
 
       <h1 class="article-title" id="article-title">
@@ -331,8 +331,8 @@ import { POSTS } from './blog-posts.js';
       </p>
 
       <div class="article-author">
-        Góc viết của Phạm Đức Nhân / CrepMC<br />
-        Bản nháp gợi ý · Chưa phải bài do Nhân tự viết
+        CrepMC’s blog<br />
+        Sample draft
       </div>
 
       <div class="article-content">
@@ -340,8 +340,8 @@ import { POSTS } from './blog-posts.js';
       </div>
 
       <p class="article-end">
-        Bạn vừa đọc hết một trang.
-        Cảm ơn đã ghé góc nhỏ này.
+        You’ve reached the end of this post.
+        Thanks for stopping by.
       </p>
     `;
 
@@ -394,7 +394,7 @@ import { POSTS } from './blog-posts.js';
         return;
       }
 
-      toast('Liên kết bài viết này chưa có nội dung.');
+      toast('This post could not be found.');
     }
 
     if (reader.open) {
@@ -417,7 +417,7 @@ import { POSTS } from './blog-posts.js';
     current = null;
   }
 
-  /* ==================== GIAO DIỆN SÁNG / TỐI ==================== */
+  /* ==================== LIGHT AND DARK THEME ==================== */
 
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
@@ -425,8 +425,8 @@ import { POSTS } from './blog-posts.js';
     $('#theme').setAttribute(
       'aria-label',
       theme === 'dark'
-        ? 'Bật giao diện sáng'
-        : 'Bật giao diện tối'
+        ? 'Switch to light theme'
+        : 'Switch to dark theme'
     );
 
     document.querySelector(
@@ -452,7 +452,7 @@ import { POSTS } from './blog-posts.js';
     writeStorage(THEME_KEY, next);
   });
 
-  /* ==================== SỰ KIỆN ==================== */
+  /* ==================== EVENTS ==================== */
 
   $('.filters').addEventListener('click', event => {
     const button = event.target.closest('[data-filter]');
@@ -537,13 +537,13 @@ import { POSTS } from './blog-posts.js';
 
     try {
       await navigator.clipboard.writeText(url);
-      toast('Đã sao chép liên kết bài viết.');
+      toast('Post link copied.');
     } catch {
-      window.prompt('Sao chép liên kết bài viết:', url);
+      window.prompt('Copy this post link:', url);
     }
   });
 
-  /* ==================== KHỞI TẠO ==================== */
+  /* ==================== INITIALIZATION ==================== */
 
   render();
   route();

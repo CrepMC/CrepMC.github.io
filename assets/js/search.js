@@ -1,4 +1,4 @@
-import { findMatches, prepareEntries } from './search-core.js';
+import { findMatches, loadSearchIndex } from './search-core.js';
 
 const form = document.getElementById('search-form');
 const query = document.getElementById('search-query');
@@ -13,7 +13,7 @@ const retry = document.getElementById('retry-search');
 const more = document.getElementById('show-more');
 
 const pageSize = 12;
-const formatter = new Intl.NumberFormat('vi-VN');
+const formatter = new Intl.NumberFormat('en');
 let entries;
 let matches = [];
 let shown = 0;
@@ -43,7 +43,7 @@ function createResult(entry) {
 
   const source = document.createElement('p');
   source.className = 'result-source';
-  const label = entry.kind === 'article' ? 'Bài viết · Blog' : entry.repo;
+  const label = entry.kind === 'article' ? 'Blog post' : entry.repo;
   source.textContent = entry.path && entry.kind === 'project' ? label + ' / ' + entry.path : label;
 
   const heading = document.createElement('h3');
@@ -73,38 +73,29 @@ function appendResults(moveFocus = false) {
   list.append(...items);
   shown += items.length;
   more.hidden = shown >= matches.length;
-  status.textContent = formatter.format(matches.length) + ' kết quả';
+  status.textContent = formatter.format(matches.length) + (matches.length === 1 ? ' result' : ' results');
   if (moveFocus) items[0]?.querySelector('a').focus();
 }
 
 function render() {
   if (!entries) return;
   const term = query.value.trim();
-  title.textContent = term ? 'Kết quả cho “' + term + '”' : 'Các trang đã xuất bản';
+  title.textContent = term ? 'Results for “' + term + '”' : 'Published pages';
   matches = findMatches(entries, term, repo.value);
   shown = 0;
   list.replaceChildren();
   empty.hidden = matches.length > 0;
   reset.hidden = false;
   retry.hidden = true;
-  message.textContent = 'Chưa thấy trang phù hợp. Thử từ khóa ngắn hơn hoặc chọn phạm vi khác.';
+  message.textContent = 'No results found. Try a shorter query or a different scope.';
   appendResults();
 }
 
 async function loadIndex() {
-  status.textContent = 'Đang tải danh sách…';
+  status.textContent = 'Loading pages…';
   empty.hidden = true;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-
   try {
-    const response = await fetch('/search-index.json', { signal: controller.signal, cache: 'no-cache' });
-    if (!response.ok) throw new Error('Search index unavailable');
-    const index = await response.json();
-    if (index.version !== 1 || !Array.isArray(index.entries)) throw new Error('Invalid search index');
-
-    entries = prepareEntries(index.entries, location.origin);
-    if (!entries.length) throw new Error('Empty search index');
+    entries = await loadSearchIndex();
 
     const repositories = [...new Set(entries.map((entry) => entry.repo))].sort((a, b) => a.localeCompare(b));
     repo.options.length = 2;
@@ -117,9 +108,7 @@ async function loadIndex() {
     empty.hidden = false;
     reset.hidden = true;
     retry.hidden = false;
-    message.textContent = 'Chưa tải được danh sách trang. Bạn có thể thử lại trong giây lát.';
-  } finally {
-    clearTimeout(timeout);
+    message.textContent = 'The search index could not load. Please try again.';
   }
 }
 

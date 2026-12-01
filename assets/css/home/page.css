@@ -56,14 +56,6 @@
   padding-block: clamp(4rem, 10vh, 7.75rem);
 }
 
-.home-name {
-  margin: 0 0 1rem;
-  color: var(--site-gold);
-  font: 650 .8rem/1.4 ui-monospace, "Cascadia Mono", monospace;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-
 .home-intro h1 {
   margin: 0;
   color: var(--site-text);
@@ -238,4 +230,45 @@
   .home-leaves {
     display: none;
   }
+}
+
+.profile-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.discord-presence {
+  display: grid;
+  gap: .3rem;
+  margin-top: .95rem;
+  color: var(--site-muted);
+  font-size: .82rem;
+}
+
+.discord-status,
+.discord-activities {
+  margin: 0;
+}
+
+.discord-status {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.discord-status > span:first-child {
+  flex: 0 0 .48rem;
+  height: .48rem;
+  border-radius: 50%;
+  background: var(--presence-dot, #a49ca7);
+}
+
+.discord-status[data-presence="online"] { --presence-dot: #83cc92; }
+.discord-status[data-presence="idle"] { --presence-dot: #f3ca72; }
+.discord-status[data-presence="dnd"] { --presence-dot: #ff8c8c; }
+
+.discord-activities {
+  list-style: none;
+  padding: 0 0 0 .88rem;
+  overflow-wrap: anywhere;
 }

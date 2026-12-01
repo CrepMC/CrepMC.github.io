@@ -3,6 +3,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   max-width: none;
   max-height: none;
   margin: 0;
@@ -19,49 +20,80 @@
 }
 
 .intro-dialog::backdrop {
-  background-color: #1e1820;
+  background: #1e1820;
+}
+
+html:has(.intro-dialog[open]) {
+  overflow: hidden;
 }
 
 .intro-loader {
-  position: absolute;
+  position: relative;
+  z-index: 1;
   display: grid;
   justify-items: center;
-  gap: .9rem;
-  width: min(18rem, calc(100% - 2.5rem));
+  gap: 1rem;
+  width: min(21rem, calc(100% - 2.5rem));
   color: var(--site-muted);
   text-align: center;
 }
 
 .intro-loader img {
-  border-radius: .9rem;
-}
-
-.intro-loader progress {
-  width: 100%;
-  accent-color: var(--site-gold);
+  border-radius: 1rem;
 }
 
 .intro-loader p {
   margin: 0;
-  font-size: .87rem;
+  font-size: .9rem;
+}
+
+.intro-meter {
+  width: 100%;
+}
+
+.intro-meter progress {
+  display: block;
+  width: 100%;
+  height: .6rem;
+  accent-color: var(--site-gold);
+}
+
+.intro-meter output {
+  display: block;
+  min-height: 1.2em;
+  margin-top: .35rem;
+  font: .78rem/1.3 ui-monospace, monospace;
+  text-align: right;
 }
 
 .intro-dialog video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: fill;
   background: #000;
 }
 
 .intro-skip {
-  position: absolute;
-  z-index: 1;
-  top: max(1rem, env(safe-area-inset-top));
-  right: max(1rem, env(safe-area-inset-right));
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(7px);
   min-height: 2.75rem;
-  padding: .45rem .8rem;
-  border: 1px solid #ffffff55;
-  border-radius: .55rem;
-  background: #211a23f2;
-  color: var(--site-text);
+  padding: .45rem .9rem;
+  border: 1px solid #f3d9a55c;
+  border-radius: .65rem;
+  background: #332836;
+  color: var(--site-gold);
+  transition: opacity .45s ease, transform .45s ease;
+}
+
+.intro-skip.is-available {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro-skip:hover {
+  background: #443449;
 }

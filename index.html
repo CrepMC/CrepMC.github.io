@@ -1,36 +1,43 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#211a23" />
-  <meta name="description" content="Trang cá nhân của Phạm Đức Nhân (CrepMC), nơi chia sẻ dự án lập trình, game và những điều đang học." />
-  <title>CrepMC · Trang cá nhân</title>
+  <meta name="description" content="CrepMC's personal site for programming projects, games, and notes." />
+  <title>CrepMC · Home</title>
   <link rel="icon" href="/assets/images/favicon.jpg" type="image/jpeg" />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <link rel="stylesheet" href="/assets/css/home/page.css" />
   <link rel="stylesheet" href="/assets/css/home/loading.css" />
-  <script src="/assets/js/home.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/search-suggestions.css" />
+  <script type="module" src="/assets/js/home.js"></script>
+  <script type="module" src="/assets/js/discord-profile.js"></script>
+  <script type="module" src="/assets/js/header-search.js"></script>
 </head>
 
 <body class="site home-page">
-  <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
     <div class="site-frame header-inner">
-      <a class="site-brand" href="/" aria-label="CrepMC, trang chủ">
+      <a class="site-brand" href="/" aria-label="CrepMC home">
         <img src="/assets/images/favicon.jpg" alt="" width="34" height="34" />
         <span>CrepMC</span>
       </a>
-      <nav class="site-nav" aria-label="Điều hướng chính">
-        <a href="/" aria-current="page">Trang chủ</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/" aria-current="page">Home</a>
         <a href="/blog/">Blog</a>
-        <a href="#lien-he">Liên hệ</a>
+        <a href="#lien-he">Contact</a>
       </nav>
-      <form class="header-search" action="/Search/" method="get" role="search" aria-label="Tìm kiếm toàn site">
-        <label class="visually-hidden" for="header-query">Tìm bài viết hoặc dự án</label>
-        <input id="header-query" name="q" type="search" placeholder="Tìm bài viết, dự án…" maxlength="120" />
-        <button type="submit" aria-label="Tìm kiếm"><span class="search-icon" aria-hidden="true"></span></button>
+      <form class="header-search" data-search-suggestions action="/Search/" method="get" role="search" aria-label="Site search">
+        <label class="visually-hidden" for="header-query">Search posts or projects</label>
+        <input id="header-query" name="q" type="search" placeholder="Search posts, projects…" maxlength="120" autocomplete="off" />
+        <button type="submit" aria-label="Search"><span class="search-icon" aria-hidden="true"></span></button>
+        <div class="search-popover" hidden>
+          <ul id="header-results" role="listbox" aria-label="Search suggestions" hidden></ul>
+          <p role="status" hidden></p>
+        </div>
       </form>
     </div>
   </header>
@@ -41,43 +48,46 @@
 
     <div class="site-frame home-hero">
       <section class="home-intro" aria-labelledby="home-title">
-        <p class="home-name">Phạm Đức Nhân</p>
-        <h1 id="home-title">Chào, mình là<br /><em>CrepMC.</em></h1>
+        <h1 id="home-title">Hi <em>guys!</em></h1>
         <p class="home-description">
-          Mình thích lập trình, game và tự tay xây những thứ mình muốn dùng.
-          Đây là nơi mình lưu lại các dự án và những điều học được.
+          I like programming, games, and building things I'd want to use.
+          This is where I share my projects and what I learn along the way.
         </p>
         <div class="home-actions">
-          <a class="site-button button-accent" href="/blog/">Đọc blog <span aria-hidden="true">↗</span></a>
-          <a class="site-button button-subtle" href="/Search/?scope=projects">Xem dự án <span aria-hidden="true">→</span></a>
+          <a class="site-button button-accent" href="/blog/">Read the blog <span aria-hidden="true">↗</span></a>
+          <a class="site-button button-subtle" href="/Search/?scope=projects">Explore projects <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
-      <section class="profile-panel" id="lien-he" aria-labelledby="profile-name">
+      <section
+        class="profile-panel" id="lien-he" aria-labelledby="profile-name"
+        data-discord-id="983034809792233482"
+        data-discord-endpoint="https://api.lanyard.rest/v1/users/983034809792233482"
+      >
         <div class="profile-identity">
           <div class="avatar-frame">
-            <img
-              class="avatar"
-              src="https://cdn.discordapp.com/avatars/969801848036917248/5ca6f43a96e5ab3a4b4e18e11a9f097f?size=256"
-              alt=""
-              width="68"
-              height="68"
-            />
+            <img class="avatar" src="/assets/images/favicon.jpg" alt="" width="68" height="68" />
           </div>
-          <div>
-            <h2 id="profile-name">CrepVN</h2>
-            <p class="profile-handle">@crepvn2009</p>
+          <div class="profile-details">
+            <h2 id="profile-name">CrepMC</h2>
+            <p class="profile-handle">Discord profile</p>
           </div>
         </div>
-        <ul class="profile-skills" aria-label="Kỹ năng">
+        <div class="discord-presence" aria-label="Discord presence">
+          <p class="discord-status" data-presence="unknown">
+            <span aria-hidden="true"></span><span>Status unavailable</span>
+          </p>
+          <ul class="discord-activities" aria-label="Discord activity"><li>Activity unavailable</li></ul>
+        </div>
+        <ul class="profile-skills" aria-label="Skills">
           <li>JavaScript</li>
           <li>HTML</li>
           <li>CSS</li>
         </ul>
         <div class="profile-contact">
-          <h3>Liên hệ</h3>
+          <h3>Contact</h3>
           <ul>
-            <li><a href="https://discord.com/users/969801848036917248">Discord <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://discord.com/users/983034809792233482">Discord <span aria-hidden="true">↗</span></a></li>
             <li><a href="https://github.com/CrepMC">GitHub <span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
@@ -88,22 +98,25 @@
   <footer class="site-footer">
     <div class="site-frame footer-inner">
       <span class="footer-note">© CrepMC</span>
-      <nav aria-label="Liên kết cuối trang">
-        <a href="/Search/">Tìm kiếm</a>
+      <nav aria-label="Footer links">
+        <a href="/Search/">Search</a>
         <a href="https://www.youtube.com/@crepmc_vn_4194">YouTube <span aria-hidden="true">↗</span></a>
         <a href="https://buymeacoffee.com/crepmc">Buy me a coffee <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </footer>
 
-  <dialog class="intro-dialog" id="intro-dialog" aria-label="Đoạn mở đầu">
-    <div class="intro-loader" id="intro-loader">
+  <dialog class="intro-dialog" id="intro-dialog" aria-label="Opening video">
+    <div class="intro-loader" id="intro-loader" tabindex="-1" autofocus>
       <img src="/assets/images/favicon.jpg" alt="" width="56" height="56" />
-      <progress aria-label="Đang tải đoạn mở đầu"></progress>
-      <p>Đang tải đoạn mở đầu…</p>
+      <p>Loading the intro…</p>
+      <div class="intro-meter">
+        <progress id="intro-progress" max="100" aria-label="Video download progress"></progress>
+        <output id="intro-percent" for="intro-progress" aria-live="off"></output>
+      </div>
+      <button class="intro-skip" id="intro-skip" type="button" disabled>Skip intro <span aria-hidden="true">→</span></button>
     </div>
     <video id="intro-video" data-src="/assets/video/intro.mp4" muted playsinline preload="none" hidden aria-hidden="true"></video>
-    <button class="intro-skip" id="intro-skip" type="button" autofocus>Bỏ qua <span aria-hidden="true">→</span></button>
   </dialog>
 </body>
 </html>

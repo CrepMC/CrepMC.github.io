@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,18 +7,20 @@
   <meta name="theme-color" content="#141718" />
   <meta
     name="description"
-    content="Góc viết của Phạm Đức Nhân — lập trình, game và những ý tưởng đang thành hình."
+    content="Programming, games, and ideas in progress from CrepMC."
   />
 
-  <title>Góc viết · CrepMC</title>
+  <title>Blog · CrepMC</title>
 
   <link rel="icon" href="../assets/images/favicon.jpg" type="image/jpeg" />
   <link rel="stylesheet" href="../assets/css/blog.css" />
+  <link rel="stylesheet" href="../assets/css/search-suggestions.css" />
   <script type="module" src="../assets/js/blog.js"></script>
+  <script type="module" src="../assets/js/header-search.js"></script>
 </head>
 
 <body>
-  <a class="skip" href="#bai-viet">Đến bài viết</a>
+  <a class="skip" href="#bai-viet">Skip to posts</a>
 
   <div class="landscape" aria-hidden="true"></div>
 
@@ -34,29 +36,33 @@
     <a
       class="brand"
       href="../"
-      aria-label="CrepMC — về trang chủ"
+      aria-label="CrepMC home"
     >
       <span class="creeper" aria-hidden="true"></span>
-      <strong>CrepMC<span> / góc viết</span></strong>
+      <strong>CrepMC<span> / blog</span></strong>
     </a>
 
-    <nav aria-label="Điều hướng chính">
-      <a class="active" href="#bai-viet">Bài viết</a>
-      <a href="#ve-toi">Về tôi</a>
-      <a href="../">Trang chủ ↗</a>
+    <nav aria-label="Main navigation">
+      <a class="active" href="#bai-viet">Posts</a>
+      <a href="#ve-toi">About</a>
+      <a href="../">Home ↗</a>
     </nav>
 
-    <form class="blog-header-search" action="/Search/" method="get" role="search" aria-label="Tìm kiếm toàn site">
-      <label class="sr-only" for="blog-header-query">Tìm bài viết hoặc dự án</label>
-      <input id="blog-header-query" name="q" type="search" placeholder="Tìm trên site…" maxlength="120" />
-      <button type="submit">Tìm</button>
+    <form class="blog-header-search" data-search-suggestions action="/Search/" method="get" role="search" aria-label="Site search">
+      <label class="sr-only" for="blog-header-query">Search posts or projects</label>
+      <input id="blog-header-query" name="q" type="search" placeholder="Search the site…" maxlength="120" autocomplete="off" />
+      <button type="submit">Search</button>
+      <div class="search-popover" hidden>
+        <ul id="blog-header-results" role="listbox" aria-label="Search suggestions" hidden></ul>
+        <p role="status" hidden></p>
+      </div>
     </form>
 
     <button
       class="icon-button"
       id="theme"
       type="button"
-      aria-label="Bật giao diện sáng"
+      aria-label="Switch to light theme"
     >
       ◐
     </button>
@@ -67,37 +73,37 @@
       <div>
         <p class="eyebrow">
           <span class="dot"></span>
-          PHẠM ĐỨC NHÂN / CREPMC
+          CREPMC
         </p>
 
         <h1 id="hero-title">
-          Một góc nhỏ.<br />
-          <em>Nhiều điều đang nghĩ.</em>
+          A little corner.<br />
+          <em>Room for new ideas.</em>
         </h1>
 
         <p class="intro">
-          Lập trình, game và những ý tưởng đang thành hình.<br />
-          Ghi lại để hiểu rõ hơn — và để còn quay lại.
+          Programming, games, and ideas in progress.<br />
+          Notes to understand things better and come back to later.
         </p>
 
         <a class="button" href="#bai-viet">
-          Dạo một vòng
+          Browse the posts
           <span aria-hidden="true">↘</span>
         </a>
       </div>
 
       <aside class="field-note">
-        <span class="eyebrow">GHI CHÚ BÊN LỀ / 01</span>
+        <span class="eyebrow">FIELD NOTE / 01</span>
 
         <span class="note-symbol" aria-hidden="true">{ }</span>
 
         <p>
-          Một chiếc blog,<br />
-          một người thích creeper,<br />
-          <em>và vài thứ đang xây.</em>
+          A blog,<br />
+          a creeper fan,<br />
+          <em>and a few projects in progress.</em>
         </p>
 
-        <span class="note-bottom">CODE · GAME · GHI CHÉP</span>
+        <span class="note-bottom">CODE · GAMES · NOTES</span>
       </aside>
     </section>
 
@@ -111,7 +117,7 @@
           <p class="eyebrow">THE JOURNAL</p>
 
           <h2 id="journal-title">
-            Những trang đang mở<span>.</span>
+            Open pages<span>.</span>
           </h2>
         </div>
 
@@ -127,7 +133,7 @@
         <div
           class="filters"
           role="group"
-          aria-label="Lọc bài viết"
+          aria-label="Filter posts"
         >
           <button
             type="button"
@@ -135,7 +141,7 @@
             data-filter="all"
             aria-pressed="true"
           >
-            Tất cả
+            All posts
           </button>
 
           <button
@@ -143,7 +149,7 @@
             data-filter="code"
             aria-pressed="false"
           >
-            Lập trình
+            Programming
           </button>
 
           <button
@@ -159,7 +165,7 @@
             data-filter="notes"
             aria-pressed="false"
           >
-            Ghi chép
+            Notes
           </button>
 
           <button
@@ -167,45 +173,44 @@
             data-filter="saved"
             aria-pressed="false"
           >
-            Đã lưu
+            Saved
           </button>
         </div>
 
         <label class="search">
           <span aria-hidden="true">⌕</span>
-          <span class="sr-only">Tìm bài viết</span>
+          <span class="sr-only">Search posts</span>
 
           <input
             id="search"
             type="search"
-            placeholder="Tìm một điều gì đó…"
+            placeholder="Search this blog…"
             autocomplete="off"
           />
         </label>
       </div>
 
       <p class="draft-notice">
-        Bộ bài khởi tạo · Nội dung bên dưới là bản nháp gợi ý,
-        chưa phải bài do Nhân tự viết.
+        These starter posts are sample drafts.
       </p>
 
       <div class="post-grid" id="posts"></div>
 
       <div class="empty" id="empty" hidden>
         <span aria-hidden="true">{ … }</span>
-        <h3>Chưa tìm thấy trang này.</h3>
+        <h3>No posts found.</h3>
 
         <p id="empty-text">
-          Thử đổi từ khóa hoặc chủ đề nhé.
+          Try a different keyword or category.
         </p>
 
         <button class="button" id="reset" type="button">
-          Xem tất cả bài
+          View all posts
         </button>
       </div>
 
       <noscript>
-        <p>Bật JavaScript để xem danh sách và đọc bài viết.</p>
+        <p>Enable JavaScript to browse and read posts.</p>
       </noscript>
     </section>
 
@@ -216,21 +221,19 @@
     >
       <div>
         <p class="eyebrow">BEHIND THE BLOG</p>
-        <h2 id="about-title">Nhân, hay còn gọi là CrepMC.</h2>
+        <h2 id="about-title">About CrepMC</h2>
       </div>
 
       <div>
         <p>
-          Tôi quan tâm đến lập trình, game và cách những ý tưởng
-          trở thành sản phẩm. GameBot — một website cộng đồng
-          game — và dự án Ecommerce bằng React là hai hướng tôi
-          đang tìm hiểu, xây dựng.
+          I’m interested in programming, games, and how ideas turn into products.
+          Two projects I’m exploring are GameBot, a gaming community site,
+          and an ecommerce project built in React.
         </p>
 
         <p>
-          Góc này dành cho ghi chép về những điều đang học và
-          các dự án đang làm. Còn creeper? Một sở thích, và cũng
-          là chút dấu ấn riêng.
+          I use this corner to write about what I’m learning and building.
+          The creeper is here because I’m a fan.
         </p>
 
         <div class="about-links">
@@ -243,14 +246,14 @@
           </a>
 
           <a
-            href="https://discord.com/users/969801848036917248"
+            href="https://discord.com/users/983034809792233482"
             target="_blank"
             rel="noopener noreferrer"
           >
             Discord ↗
           </a>
 
-          <a href="../">Về trang cá nhân ↗</a>
+          <a href="../">Personal site ↗</a>
         </div>
       </div>
     </section>
@@ -262,9 +265,9 @@
       <strong>CrepMC</strong>
     </a>
 
-    <span>Một nơi để lưu lại những điều đang thành hình.</span>
+    <span>A place for ideas in progress.</span>
 
-    <a href="#top" id="back-top">Lên đầu ↑</a>
+    <a href="#top" id="back-top">Back to top ↑</a>
   </footer>
 
   <dialog
@@ -278,10 +281,10 @@
     ></div>
 
     <div class="reader-top">
-      <span>CREPMC / ĐANG ĐỌC</span>
+      <span>CREPMC / READING</span>
 
       <button id="close-reader" type="button">
-        Đóng
+        Close
         <kbd>Esc</kbd>
       </button>
     </div>
@@ -290,20 +293,20 @@
       <article id="article"></article>
 
       <aside class="reader-aside">
-        <p class="eyebrow">TRONG BÀI NÀY</p>
+        <p class="eyebrow">IN THIS POST</p>
 
         <nav
           id="toc"
-          aria-label="Mục lục bài viết"
+          aria-label="Table of contents"
         ></nav>
 
         <div class="reader-actions">
           <button id="save-reader" type="button">
-            Lưu bài
+            Save post
           </button>
 
           <button id="share" type="button">
-            Sao chép liên kết ↗
+            Copy link ↗
           </button>
         </div>
       </aside>

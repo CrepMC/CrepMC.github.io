@@ -3,51 +3,51 @@
   "generatedAt": "2026-12-01T14:32:02.690Z",
   "entries": [
     {
-      "title": "CrepMC · Trang cá nhân",
-      "description": "Trang cá nhân của Phạm Đức Nhân (CrepMC), nơi chia sẻ dự án lập trình, game và những điều đang học.",
+      "title": "CrepMC · Home",
+      "description": "CrepMC's personal site for programming projects, games, and notes.",
       "url": "/",
       "path": "index.html",
       "repo": "CrepMC.github.io",
       "kind": "page"
     },
     {
-      "title": "Góc viết · CrepMC",
-      "description": "Góc viết của Phạm Đức Nhân — lập trình, game và những ý tưởng đang thành hình.",
+      "title": "Blog · CrepMC",
+      "description": "Programming, games, and ideas in progress from CrepMC.",
       "url": "/blog/",
       "path": "blog/index.html",
       "repo": "CrepMC.github.io",
       "kind": "page"
     },
     {
-      "title": "GameBot: một cộng đồng game bắt đầu từ đâu?",
-      "description": "Trước những tính năng và giao diện, có một câu hỏi nhỏ hơn: điều gì khiến người chơi muốn quay lại?",
-      "keywords": "GAME & CỘNG ĐỒNG",
+      "title": "GameBot: Where does a gaming community begin?",
+      "description": "Before features and interfaces, there’s a smaller question. What makes players want to come back?",
+      "keywords": "GAMES & COMMUNITY",
       "url": "/blog/#bai/gamebot-cong-dong-game",
       "repo": "CrepMC.github.io",
       "path": "blog/",
       "kind": "article"
     },
     {
-      "title": "Từ một giao diện đến cả cửa hàng.",
-      "description": "Ghi chép cho dự án Ecommerce bằng React: trang bán hàng, khu quản trị và câu hỏi về quyền truy cập.",
-      "keywords": "LẬP TRÌNH",
+      "title": "From an interface to an entire store",
+      "description": "Notes on building an ecommerce project in React, from the storefront to the admin area and access controls.",
+      "keywords": "PROGRAMMING",
       "url": "/blog/#bai/react-ecommerce-tu-giao-dien-den-he-thong",
       "repo": "CrepMC.github.io",
       "path": "blog/",
       "kind": "article"
     },
     {
-      "title": "Chừa một chỗ cho ý tưởng chưa thành hình.",
-      "description": "Không phải điều gì cũng cần thành một dự án ngay. Đôi khi, một ghi chú đủ rõ là bước đầu tiên.",
-      "keywords": "GHI CHÉP",
+      "title": "Leave room for ideas that are still taking shape",
+      "description": "Some ideas need time before they turn into projects. A clear note can be a good first step.",
+      "keywords": "NOTES",
       "url": "/blog/#bai/y-tuong-chua-thanh-hinh",
       "repo": "CrepMC.github.io",
       "path": "blog/",
       "kind": "article"
     },
     {
-      "title": "Tìm kiếm · CrepMC",
-      "description": "Tìm bài viết và các trang dự án của CrepMC trên GitHub Pages.",
+      "title": "Search · CrepMC",
+      "description": "Find posts and project pages from CrepMC on GitHub Pages.",
       "url": "/Search/",
       "path": "Search/index.html",
       "repo": "CrepMC.github.io",

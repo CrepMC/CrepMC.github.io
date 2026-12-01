@@ -1,0 +1,51 @@
+[data-search-suggestions] {
+  position: relative;
+}
+
+.search-popover {
+  position: absolute;
+  z-index: 5;
+  inset: calc(100% + .45rem) 0 auto;
+  min-width: min(15rem, 100%);
+  padding: .3rem;
+  border: 1px solid var(--line, #705c726e);
+  border-radius: .68rem;
+  background: var(--panel, #302735);
+  color: var(--text, #fff7ea);
+  box-shadow: 0 .65rem 1.65rem #18111d50;
+  font-size: .85rem;
+}
+
+.search-popover [role="listbox"] {
+  max-height: min(18rem, 42vh);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.search-popover [role="option"] {
+  display: grid;
+  gap: .1rem;
+  padding: .5rem .6rem;
+  border-radius: .42rem;
+  cursor: pointer;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.search-popover [role="option"]:hover,
+.search-popover [role="option"][aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent, #f3d9a5) 15%, transparent);
+}
+
+.search-popover small,
+.search-popover p {
+  color: var(--muted, #d2c5cf);
+  font-size: .78rem;
+}
+
+.search-popover p {
+  margin: 0;
+  padding: .5rem .6rem;
+}

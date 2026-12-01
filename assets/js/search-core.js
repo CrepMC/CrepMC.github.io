@@ -54,3 +54,26 @@ export function findMatches(entries, query, repo = '') {
     .sort((a, b) => b.score - a.score || a.index - b.index)
     .map(({ entry }) => entry);
 }
+
+let indexRequest;
+
+export function loadSearchIndex() {
+  indexRequest ??= (async () => {
+    const response = await fetch('/search-index.json', {
+      signal: AbortSignal.timeout(8000),
+      cache: 'no-cache',
+    });
+    if (!response.ok) throw new Error('Search index unavailable');
+    const index = await response.json();
+    if (index.version !== 1 || !Array.isArray(index.entries)) throw new Error('Invalid search index');
+
+    const entries = prepareEntries(index.entries, location.origin);
+    if (!entries.length) throw new Error('Empty search index');
+    return entries;
+  })().catch((error) => {
+    indexRequest = undefined;
+    throw error;
+  });
+
+  return indexRequest;
+}
