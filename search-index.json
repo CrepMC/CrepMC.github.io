@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-01T14:32:02.690Z",
+  "entries": [
+    {
+      "title": "CrepMC · Trang cá nhân",
+      "description": "Trang cá nhân của Phạm Đức Nhân (CrepMC), nơi chia sẻ dự án lập trình, game và những điều đang học.",
+      "url": "/",
+      "path": "index.html",
+      "repo": "CrepMC.github.io",
+      "kind": "page"
+    },
+    {
+      "title": "Góc viết · CrepMC",
+      "description": "Góc viết của Phạm Đức Nhân — lập trình, game và những ý tưởng đang thành hình.",
+      "url": "/blog/",
+      "path": "blog/index.html",
+      "repo": "CrepMC.github.io",
+      "kind": "page"
+    },
+    {
+      "title": "GameBot: một cộng đồng game bắt đầu từ đâu?",
+      "description": "Trước những tính năng và giao diện, có một câu hỏi nhỏ hơn: điều gì khiến người chơi muốn quay lại?",
+      "keywords": "GAME & CỘNG ĐỒNG",
+      "url": "/blog/#bai/gamebot-cong-dong-game",
+      "repo": "CrepMC.github.io",
+      "path": "blog/",
+      "kind": "article"
+    },
+    {
+      "title": "Từ một giao diện đến cả cửa hàng.",
+      "description": "Ghi chép cho dự án Ecommerce bằng React: trang bán hàng, khu quản trị và câu hỏi về quyền truy cập.",
+      "keywords": "LẬP TRÌNH",
+      "url": "/blog/#bai/react-ecommerce-tu-giao-dien-den-he-thong",
+      "repo": "CrepMC.github.io",
+      "path": "blog/",
+      "kind": "article"
+    },
+    {
+      "title": "Chừa một chỗ cho ý tưởng chưa thành hình.",
+      "description": "Không phải điều gì cũng cần thành một dự án ngay. Đôi khi, một ghi chú đủ rõ là bước đầu tiên.",
+      "keywords": "GHI CHÉP",
+      "url": "/blog/#bai/y-tuong-chua-thanh-hinh",
+      "repo": "CrepMC.github.io",
+      "path": "blog/",
+      "kind": "article"
+    },
+    {
+      "title": "Tìm kiếm · CrepMC",
+      "description": "Tìm bài viết và các trang dự án của CrepMC trên GitHub Pages.",
+      "url": "/Search/",
+      "path": "Search/index.html",
+      "repo": "CrepMC.github.io",
+      "kind": "page"
+    },
+    {
+      "title": "KATO-ecommerce",
+      "description": "",
+      "url": "https://crepmc.github.io/KATO-ecommerce/",
+      "path": "index.html",
+      "repo": "KATO-ecommerce",
+      "kind": "project"
+    },
+    {
+      "title": "React Chat App",
+      "description": "",
+      "url": "https://crepmc.github.io/message-firebase-reactjs/",
+      "path": "index.html",
+      "repo": "message-firebase-reactjs",
+      "kind": "project"
+    },
+    {
+      "title": "Welcome to Firebase Hosting",
+      "description": "",
+      "url": "https://crepmc.github.io/message-firebase-reactjs/public/",
+      "path": "public/index.html",
+      "repo": "message-firebase-reactjs",
+      "kind": "project"
+    },
+    {
+      "title": "Nhan-SPCK.io",
+      "description": "",
+      "url": "https://crepmc.github.io/Nhan-SPCK.io/",
+      "path": "index.html",
+      "repo": "Nhan-SPCK.io",
+      "kind": "project"
+    },
+    {
+      "title": "Nhan-SPCK.io · page/cart/index.html",
+      "description": "",
+      "url": "https://crepmc.github.io/Nhan-SPCK.io/page/cart/",
+      "path": "page/cart/index.html",
+      "repo": "Nhan-SPCK.io",
+      "kind": "project"
+    },
+    {
+      "title": "Create your account",
+      "description": "",
+      "url": "https://crepmc.github.io/Nhan-SPCK.io/page/login.html",
+      "path": "page/login.html",
+      "repo": "Nhan-SPCK.io",
+      "kind": "project"
+    },
+    {
+      "title": "Nhan-SPCK.io · page/order/order1-1/index.html",
+      "description": "",
+      "url": "https://crepmc.github.io/Nhan-SPCK.io/page/order/order1-1/",
+      "path": "page/order/order1-1/index.html",
+      "repo": "Nhan-SPCK.io",
+      "kind": "project"
+    },
+    {
+      "title": "Create your account",
+      "description": "",
+      "url": "https://crepmc.github.io/Nhan-SPCK.io/page/register.html",
+      "path": "page/register.html",
+      "repo": "Nhan-SPCK.io",
+      "kind": "project"
+    },
+    {
+      "title": "Nhan-SPCK.io · page/search/index.html",
+      "description": "",
+      "url": "https://crepmc.github.io/Nhan-SPCK.io/page/search/",
+      "path": "page/search/index.html",
+      "repo": "Nhan-SPCK.io",
+      "kind": "project"
+    },
+    {
+      "title": "Dashboard Grid",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-CSA02-HB/",
+      "path": "index.html",
+      "repo": "NVC-CSA02-HB",
+      "kind": "project"
+    },
+    {
+      "title": "Boxplot tương tác – Upload CSV",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-CSA02-HB/bp.html",
+      "path": "bp.html",
+      "repo": "NVC-CSA02-HB",
+      "kind": "project"
+    },
+    {
+      "title": "Heatmap tương quan (tương tác) – Upload CSV",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-CSA02-HB/hm.html",
+      "path": "hm.html",
+      "repo": "NVC-CSA02-HB",
+      "kind": "project"
+    },
+    {
+      "title": "Trang Tổng Quan Biểu Đồ Tương Tác",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-CSA02-HB/Lesson11/",
+      "path": "Lesson11/index.html",
+      "repo": "NVC-CSA02-HB",
+      "kind": "project"
+    },
+    {
+      "title": "Ranking & Pairplot từ CSV",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-CSA02-HB/sp.html",
+      "path": "sp.html",
+      "repo": "NVC-CSA02-HB",
+      "kind": "project"
+    },
+    {
+      "title": "Document",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-JSA02.io/Lesson_1/",
+      "path": "Lesson_1/index.html",
+      "repo": "NVC-JSA02.io",
+      "kind": "project"
+    },
+    {
+      "title": "Lesson 2",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-JSA02.io/Lesson_2/",
+      "path": "Lesson_2/index.html",
+      "repo": "NVC-JSA02.io",
+      "kind": "project"
+    },
+    {
+      "title": "Document",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-JSA02.io/Lesson_3/",
+      "path": "Lesson_3/index.html",
+      "repo": "NVC-JSA02.io",
+      "kind": "project"
+    },
+    {
+      "title": "Local Storange in Todolist app",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-JSA02.io/Lesson_4/",
+      "path": "Lesson_4/index.html",
+      "repo": "NVC-JSA02.io",
+      "kind": "project"
+    },
+    {
+      "title": "Bootstrap demo",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-JSA02.io/Lesson_5/",
+      "path": "Lesson_5/index.html",
+      "repo": "NVC-JSA02.io",
+      "kind": "project"
+    },
+    {
+      "title": "Bootstrap demo",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-JSA02.io/Lesson_5/login.html",
+      "path": "Lesson_5/login.html",
+      "repo": "NVC-JSA02.io",
+      "kind": "project"
+    },
+    {
+      "title": "Bootstrap demo",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-JSA02.io/Lesson_5/register.html",
+      "path": "Lesson_5/register.html",
+      "repo": "NVC-JSA02.io",
+      "kind": "project"
+    },
+    {
+      "title": "GameBot",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-JSA02.io/SPCK_JSA02/",
+      "path": "SPCK_JSA02/index.html",
+      "repo": "NVC-JSA02.io",
+      "kind": "project"
+    },
+    {
+      "title": "Beautiful Dark Post",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-JSA02.io/SPCK_JSA02/example/posts.html",
+      "path": "SPCK_JSA02/example/posts.html",
+      "repo": "NVC-JSA02.io",
+      "kind": "project"
+    },
+    {
+      "title": "Login or Register",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-JSA02.io/SPCK_JSA02/logre.html",
+      "path": "SPCK_JSA02/logre.html",
+      "repo": "NVC-JSA02.io",
+      "kind": "project"
+    },
+    {
+      "title": "Document",
+      "description": "",
+      "url": "https://crepmc.github.io/NVC-JSA02.io/SPCK_JSA02/store.html",
+      "path": "SPCK_JSA02/store.html",
+      "repo": "NVC-JSA02.io",
+      "kind": "project"
+    },
+    {
+      "title": "Between the Lines — A Grade 12 Reading Portfolio",
+      "description": "An interactive Grade 12 reading portfolio with 8 readings and written reflections.",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/",
+      "path": "index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "First semester — Between the Lines",
+      "description": "An interactive Grade 12 reading portfolio with 8 readings and written reflections.",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/First%20semester/",
+      "path": "First semester/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Playing Teen Sports May Protect From Some Damages of Childhood Trauma — Between the Lines",
+      "description": "Who gets access to the protective possibilities of a team?",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/First%20semester/Book-1-1/",
+      "path": "First semester/Book-1-1/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "The Pros and Cons of Youth Sports Aren't Only Physical — Between the Lines",
+      "description": "What helps youth sports build confidence without making winning define a child’s worth?",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/First%20semester/Book-2-1/",
+      "path": "First semester/Book-2-1/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Training the GOAT — Between the Lines",
+      "description": "How should a reader weigh an athlete’s trust alongside criticism of a trainer’s methods?",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/First%20semester/Book-3-1/",
+      "path": "First semester/Book-3-1/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Screen Addiction Among Teens: Is There Such A Thing? — Between the Lines",
+      "description": "Is time spent online enough to tell us whether technology is a problem?",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/First%20semester/Book-4-1/",
+      "path": "First semester/Book-4-1/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "How TikTok Changed Our Musical World — Between the Lines",
+      "description": "What changes when an audience is measured before a song is heard?",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/First%20semester/Book-5-1/",
+      "path": "First semester/Book-5-1/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Age Limits on Your Favorite Apps? — Between the Lines",
+      "description": "How can protection, privacy and participation be balanced?",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/First%20semester/Book-6-1/",
+      "path": "First semester/Book-6-1/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Genetically Modified Salmon: Food or 'Frankenfish'? — Between the Lines",
+      "description": "What counts as enough evidence when a food technology is contested?",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/First%20semester/Book-7-1/",
+      "path": "First semester/Book-7-1/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Food Deserts — Between the Lines",
+      "description": "Is a nearby supermarket enough to make healthy food accessible?",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/First%20semester/Book-8-1/",
+      "path": "First semester/Book-8-1/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Between the Lines — A Grade 12 Reading Portfolio",
+      "description": "An interactive Grade 12 reading portfolio with 8 readings and written reflections.",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/Home/",
+      "path": "Home/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Coming Soon... — Between the Lines",
+      "description": "The second semester reading collection is coming soon.",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/Second%20semester/",
+      "path": "Second semester/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Coming Soon... — Between the Lines",
+      "description": "The second semester reading collection is coming soon.",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/Second%20semester/Book-1-2/",
+      "path": "Second semester/Book-1-2/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Coming Soon... — Between the Lines",
+      "description": "The second semester reading collection is coming soon.",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/Second%20semester/Book-2-2/",
+      "path": "Second semester/Book-2-2/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Coming Soon... — Between the Lines",
+      "description": "The second semester reading collection is coming soon.",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/Second%20semester/Book-3-2/",
+      "path": "Second semester/Book-3-2/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Coming Soon... — Between the Lines",
+      "description": "The second semester reading collection is coming soon.",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/Second%20semester/Book-4-2/",
+      "path": "Second semester/Book-4-2/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Coming Soon... — Between the Lines",
+      "description": "The second semester reading collection is coming soon.",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/Second%20semester/Book-5-2/",
+      "path": "Second semester/Book-5-2/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Coming Soon... — Between the Lines",
+      "description": "The second semester reading collection is coming soon.",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/Second%20semester/Book-6-2/",
+      "path": "Second semester/Book-6-2/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "Coming Soon... — Between the Lines",
+      "description": "The second semester reading collection is coming soon.",
+      "url": "https://crepmc.github.io/Reading-portfolio-12/Second%20semester/Book-7-2/",
+      "path": "Second semester/Book-7-2/index.html",
+      "repo": "Reading-portfolio-12",
+      "kind": "project"
+    },
+    {
+      "title": "SPCK.io",
+      "description": "",
+      "url": "https://crepmc.github.io/SPCK.io/",
+      "path": "index.html",
+      "repo": "SPCK.io",
+      "kind": "project"
+    },
+    {
+      "title": "SPCK.io · page/login.html",
+      "description": "",
+      "url": "https://crepmc.github.io/SPCK.io/page/login.html",
+      "path": "page/login.html",
+      "repo": "SPCK.io",
+      "kind": "project"
+    },
+    {
+      "title": "SPCK.io · page/register.html",
+      "description": "",
+      "url": "https://crepmc.github.io/SPCK.io/page/register.html",
+      "path": "page/register.html",
+      "repo": "SPCK.io",
+      "kind": "project"
+    },
+    {
+      "title": "Vocabulary Practice",
+      "description": "",
+      "url": "https://crepmc.github.io/Vobcabulary-IELTs.io/",
+      "path": "index.html",
+      "repo": "Vobcabulary-IELTs.io",
+      "kind": "project"
+    }
+  ]
+}

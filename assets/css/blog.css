@@ -127,7 +127,7 @@ a {
       #14171899 50%,
       var(--bg) 100%
     ),
-    url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/125707/sidebar-bg.png")
+    url("../images/landscape.png")
       center 44% / cover;
 }
 
@@ -139,7 +139,7 @@ html[data-theme="light"] .landscape {
       #f1eee58a 50%,
       var(--bg)
     ),
-    url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/125707/sidebar-bg.png");
+    url("../images/landscape.png");
 }
 
 .header,
@@ -1278,5 +1278,48 @@ kbd {
 
   .post:hover {
     transform: none;
+  }
+}
+
+/* Tìm kiếm toàn site từ đầu trang blog. */
+.blog-header-search {
+  display: flex;
+  flex: 0 1 13rem;
+  min-width: 9rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--panel);
+}
+
+.blog-header-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: .45rem .62rem;
+  background: transparent;
+  font-size: .8rem;
+}
+
+.blog-header-search input::placeholder {
+  color: var(--muted);
+}
+
+.blog-header-search button {
+  padding: .45rem .65rem;
+  background: transparent;
+  color: var(--accent);
+  font-size: .8rem;
+}
+
+@media (max-width: 760px) {
+  .header {
+    flex-wrap: wrap;
+    gap: .85rem;
+    padding-block: .85rem;
+  }
+
+  .blog-header-search {
+    order: 1;
+    flex: 1 0 100%;
   }
 }

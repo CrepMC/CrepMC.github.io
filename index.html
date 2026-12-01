@@ -1,203 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#211a23" />
+  <meta name="description" content="Trang cá nhân của Phạm Đức Nhân (CrepMC), nơi chia sẻ dự án lập trình, game và những điều đang học." />
+  <title>CrepMC · Trang cá nhân</title>
+  <link rel="icon" href="/assets/images/favicon.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <link rel="stylesheet" href="/assets/css/home/page.css" />
+  <link rel="stylesheet" href="/assets/css/home/loading.css" />
+  <script src="/assets/js/home.js" defer></script>
+</head>
 
-    <title>CrepMC</title>
+<body class="site home-page">
+  <a class="skip-link" href="#main-content">Đến nội dung chính</a>
 
-    <link rel="icon" href="Favicon.jpg" type="image/jpeg" />
-
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-    <link rel="stylesheet" href="css/profile.css" />
-    <link rel="stylesheet" href="css/loading.css" />
-  </head>
-
-  <body>
-    <!-- Bước 1: màn loading -->
-    <div id="hideLoading" class="Loading" role="status" aria-live="polite">
-      <div class="progress-bar">
-        <div class="progress"></div>
-      </div>
-
-      <div class="progress-text">0%</div>
+  <header class="site-header">
+    <div class="site-frame header-inner">
+      <a class="site-brand" href="/" aria-label="CrepMC, trang chủ">
+        <img src="/assets/images/favicon.jpg" alt="" width="34" height="34" />
+        <span>CrepMC</span>
+      </a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="/" aria-current="page">Trang chủ</a>
+        <a href="/blog/">Blog</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+      <form class="header-search" action="/Search/" method="get" role="search" aria-label="Tìm kiếm toàn site">
+        <label class="visually-hidden" for="header-query">Tìm bài viết hoặc dự án</label>
+        <input id="header-query" name="q" type="search" placeholder="Tìm bài viết, dự án…" maxlength="120" />
+        <button type="submit" aria-label="Tìm kiếm"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
     </div>
+  </header>
 
-    <!--
-      JavaScript tải toàn bộ video rồi mới gán src.
-      Không thêm lại thẻ source vào đây.
-    -->
-    <video
-      width="100%"
-      muted
-      playsinline
-      preload="none"
-      class="Loading-video"
-      id="mainVideo"
-      data-src="./Public/Loading.mp4"
-      style="display: none"
-      aria-hidden="true"
-    ></video>
+  <main id="main-content" class="home-main" tabindex="-1">
+    <div class="home-landscape" aria-hidden="true"></div>
+    <div class="home-leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-    <!-- Bước 3: màn trắng chuyển cảnh -->
-    <div
-      class="fade-out-screen"
-      id="fadeOutScreen"
-      aria-hidden="true"
-    ></div>
-
-    <!-- Nền và hiệu ứng lá -->
-    <div
-      class="falling-leaves"
-      id="fallingLeaves"
-      aria-hidden="true"
-    ></div>
-
-    <!-- Chỉ hiện khi đến bước chuyển cảnh -->
-    <main class="content" style="visibility: hidden" inert>
-      <div class="hover-container hover-1">
-        <div class="profile-bar-trigger">
-          <span>Profile</span>
-          <i class="fa-solid fa-chevron-down trigger-arrow"></i>
+    <div class="site-frame home-hero">
+      <section class="home-intro" aria-labelledby="home-title">
+        <p class="home-name">Phạm Đức Nhân</p>
+        <h1 id="home-title">Chào, mình là<br /><em>CrepMC.</em></h1>
+        <p class="home-description">
+          Mình thích lập trình, game và tự tay xây những thứ mình muốn dùng.
+          Đây là nơi mình lưu lại các dự án và những điều học được.
+        </p>
+        <div class="home-actions">
+          <a class="site-button button-accent" href="/blog/">Đọc blog <span aria-hidden="true">↗</span></a>
+          <a class="site-button button-subtle" href="/Search/?scope=projects">Xem dự án <span aria-hidden="true">→</span></a>
         </div>
+      </section>
 
-        <div class="profile-card-container card-entrance">
-          <div class="profile-header">
-            <div class="avatar-ring">
-              <img
-                alt="avatar"
-                class="avatar"
-                src="https://cdn.discordapp.com/avatars/969801848036917248/5ca6f43a96e5ab3a4b4e18e11a9f097f?size=1024"
-              />
-              <span class="status-ring idle"></span>
-            </div>
-
-            <div class="user-info">
-              <div class="username">CrepVN</div>
-              <div class="sub-username">"crepvn2009"</div>
-              <div class="desc">zzzzz</div>
-            </div>
+      <section class="profile-panel" id="lien-he" aria-labelledby="profile-name">
+        <div class="profile-identity">
+          <div class="avatar-frame">
+            <img
+              class="avatar"
+              src="https://cdn.discordapp.com/avatars/969801848036917248/5ca6f43a96e5ab3a4b4e18e11a9f097f?size=256"
+              alt=""
+              width="68"
+              height="68"
+            />
           </div>
-
-          <div class="sm">
-            <a
-              href="https://discord.com/users/969801848036917248"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="fa-brands fa-discord"
-              aria-label="Discord"
-            ></a>
-
-            <a
-              href="https://github.com/CrepMC"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="fa-brands fa-github"
-              aria-label="GitHub"
-            ></a>
-
-            <a
-              href="https://www.youtube.com/@crepmc_vn_4194"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="fa-brands fa-youtube"
-              aria-label="YouTube"
-            ></a>
-
-            <a
-              href="https://buymeacoffee.com/crepmc"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="fa-solid fa-mug-saucer"
-              aria-label="Buy Me A Coffee"
-            ></a>
+          <div>
+            <h2 id="profile-name">CrepVN</h2>
+            <p class="profile-handle">@crepvn2009</p>
           </div>
         </div>
-      </div>
-
-      <div class="hover-container hover-2">
-        <div class="profile-bar-trigger">
-          <span>About me</span>
-          <i class="fa-solid fa-chevron-down trigger-arrow"></i>
+        <ul class="profile-skills" aria-label="Kỹ năng">
+          <li>JavaScript</li>
+          <li>HTML</li>
+          <li>CSS</li>
+        </ul>
+        <div class="profile-contact">
+          <h3>Liên hệ</h3>
+          <ul>
+            <li><a href="https://discord.com/users/969801848036917248">Discord <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/CrepMC">GitHub <span aria-hidden="true">↗</span></a></li>
+          </ul>
         </div>
+      </section>
+    </div>
+  </main>
 
-        <div class="profile-card-container">
-          <div class="about-me-section">
-            <h3>About Me</h3>
+  <footer class="site-footer">
+    <div class="site-frame footer-inner">
+      <span class="footer-note">© CrepMC</span>
+      <nav aria-label="Liên kết cuối trang">
+        <a href="/Search/">Tìm kiếm</a>
+        <a href="https://www.youtube.com/@crepmc_vn_4194">YouTube <span aria-hidden="true">↗</span></a>
+        <a href="https://buymeacoffee.com/crepmc">Buy me a coffee <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
 
-            <p>
-              I'm a passionate programmer and creator, always eager to learn new
-              technologies and build cool things. When I'm not coding, you can
-              find me exploring new games or creating content.
-            </p>
-
-            <h4>My Skills</h4>
-
-            <div class="skills-list">
-              <span class="skill-item">
-                <i class="fa-brands fa-js-square"></i>
-                JavaScript
-              </span>
-
-              <span class="skill-item">
-                <i class="fa-brands fa-html5"></i>
-                HTML5
-              </span>
-
-              <span class="skill-item">
-                <i class="fa-brands fa-css3-alt"></i>
-                CSS3
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hover-container hover-3">
-        <div class="profile-bar-trigger">
-          <span>Contact</span>
-          <i class="fa-solid fa-chevron-down trigger-arrow"></i>
-        </div>
-
-        <div class="profile-card-container">
-          <form class="contact-form">
-            <h3>Get in touch</h3>
-
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" required />
-            </div>
-
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required />
-            </div>
-
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="4"
-                required
-              ></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn">
-              Send Message
-            </button>
-          </form>
-        </div>
-      </div>
-    </main>
-
-    <script src="script.js"></script>
-  </body>
+  <dialog class="intro-dialog" id="intro-dialog" aria-label="Đoạn mở đầu">
+    <div class="intro-loader" id="intro-loader">
+      <img src="/assets/images/favicon.jpg" alt="" width="56" height="56" />
+      <progress aria-label="Đang tải đoạn mở đầu"></progress>
+      <p>Đang tải đoạn mở đầu…</p>
+    </div>
+    <video id="intro-video" data-src="/assets/video/intro.mp4" muted playsinline preload="none" hidden aria-hidden="true"></video>
+    <button class="intro-skip" id="intro-skip" type="button" autofocus>Bỏ qua <span aria-hidden="true">→</span></button>
+  </dialog>
+</body>
 </html>

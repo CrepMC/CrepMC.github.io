@@ -1,0 +1,241 @@
+.home-main {
+  position: relative;
+  isolation: isolate;
+  flex: 1 0 auto;
+  display: grid;
+  align-items: center;
+  min-height: 33rem;
+  background: #4c364b;
+}
+
+.home-landscape,
+.home-leaves {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-landscape {
+  background:
+    linear-gradient(90deg, #201721f5 0%, #2b202df0 22%, #342539ba 49%, #34263922 100%),
+    linear-gradient(0deg, #21182382, #31253600 60%),
+    url("../../images/landscape.png") center 53% / cover no-repeat,
+    linear-gradient(#debfa0 9%, #a58480 56%, #4c364b 80%);
+}
+
+.home-leaves i {
+  position: absolute;
+  left: var(--x, 50%);
+  top: 0;
+  width: 18px;
+  height: 18px;
+  background: url("../../images/leaf.svg") center / contain no-repeat;
+  opacity: .68;
+  animation: leaf-drift var(--duration, 15s) linear var(--delay, 0s) infinite;
+}
+
+.home-leaves i:nth-child(1) { --x: 50%; --delay: -9s; }
+.home-leaves i:nth-child(2) { --x: 66%; --delay: -4s; --duration: 17s; }
+.home-leaves i:nth-child(3) { --x: 78%; --delay: -12s; --duration: 18s; }
+.home-leaves i:nth-child(4) { --x: 89%; --delay: -6s; --duration: 13s; }
+.home-leaves i:nth-child(5) { --x: 94%; --delay: -10s; --duration: 16s; }
+.home-leaves i:nth-child(6) { --x: 103%; --delay: -2s; --duration: 15s; }
+
+@keyframes leaf-drift {
+  from { transform: translate(25px, -50px) rotate(0); }
+  to { transform: translate(-12vw, calc(100lvh + 48px)) rotate(380deg); }
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 20.25rem);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding-block: clamp(4rem, 10vh, 7.75rem);
+}
+
+.home-name {
+  margin: 0 0 1rem;
+  color: var(--site-gold);
+  font: 650 .8rem/1.4 ui-monospace, "Cascadia Mono", monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.home-intro h1 {
+  margin: 0;
+  color: var(--site-text);
+  font-size: clamp(2.95rem, 7vw, 6rem);
+  font-weight: 760;
+  letter-spacing: -.07em;
+  line-height: .99;
+}
+
+.home-intro h1 em {
+  color: var(--site-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.07em;
+}
+
+.home-description {
+  max-width: 30rem;
+  margin: 1.4rem 0 0;
+  color: #f6e8df;
+  font-size: clamp(.975rem, 1.5vw, 1.08rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.7rem;
+}
+
+.site a.button-accent {
+  background: var(--site-gold);
+  color: var(--site-ink);
+}
+
+.site a.button-subtle {
+  background: #2a212cec;
+  border-color: #f1ddec50;
+  color: var(--site-text);
+}
+
+.profile-panel {
+  padding: clamp(1.15rem, 3vw, 1.6rem);
+  border: 1px solid #fae7d34a;
+  border-radius: 1.25rem;
+  background: #281e2aef;
+  box-shadow: 0 1.25rem 4.4rem #21162459;
+  scroll-margin-top: 1.25rem;
+}
+
+.profile-panel:target {
+  border-color: var(--site-gold);
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: .95rem;
+}
+
+.avatar-frame,
+.avatar {
+  display: block;
+  width: 68px;
+  height: 68px;
+  border-radius: .9rem;
+}
+
+.avatar-frame {
+  flex: 0 0 auto;
+  background: #201923 url("../../images/favicon.jpg") center / cover;
+}
+
+.avatar {
+  object-fit: cover;
+}
+
+.profile-identity h2 {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.profile-handle {
+  margin: .22rem 0 0;
+  color: var(--site-muted);
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+  font-size: .82rem;
+}
+
+.profile-skills,
+.profile-contact ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: 1.2rem;
+}
+
+.profile-skills li {
+  padding: .23rem .58rem;
+  border: 1px solid #eedbf12a;
+  border-radius: .38rem;
+  color: #eadce6;
+  font-size: .75rem;
+}
+
+.profile-contact {
+  margin-top: 1.2rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--site-line);
+}
+
+.profile-contact h3 {
+  margin: 0 0 .65rem;
+  color: var(--site-muted);
+  font-size: .84rem;
+  font-weight: 600;
+}
+
+.profile-contact ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+}
+
+.profile-contact a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem;
+  padding: .55rem .64rem;
+  border-radius: .48rem;
+  background: #ffffff0b;
+  font-size: .85rem;
+}
+
+.profile-contact a:hover,
+.profile-contact a span {
+  color: var(--site-gold);
+}
+
+@media (max-width: 47rem) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.35rem;
+    padding-block: 3.65rem 3rem;
+  }
+
+  .profile-panel {
+    width: min(100%, 24rem);
+  }
+
+  .home-landscape {
+    background:
+      linear-gradient(105deg, #261b27ed, #39293c9c 72%),
+      linear-gradient(0deg, #2118239e, #31253600 76%),
+      url("../../images/landscape.png") 61% center / cover no-repeat,
+      linear-gradient(#d4b89a, #4c364b);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-leaves {
+    display: none;
+  }
+}

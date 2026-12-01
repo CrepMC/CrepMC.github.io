@@ -1,0 +1,67 @@
+.intro-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #1e1820;
+  color: var(--site-text);
+}
+
+.intro-dialog[open] {
+  display: grid;
+  place-items: center;
+}
+
+.intro-dialog::backdrop {
+  background-color: #1e1820;
+}
+
+.intro-loader {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: .9rem;
+  width: min(18rem, calc(100% - 2.5rem));
+  color: var(--site-muted);
+  text-align: center;
+}
+
+.intro-loader img {
+  border-radius: .9rem;
+}
+
+.intro-loader progress {
+  width: 100%;
+  accent-color: var(--site-gold);
+}
+
+.intro-loader p {
+  margin: 0;
+  font-size: .87rem;
+}
+
+.intro-dialog video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.intro-skip {
+  position: absolute;
+  z-index: 1;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  min-height: 2.75rem;
+  padding: .45rem .8rem;
+  border: 1px solid #ffffff55;
+  border-radius: .55rem;
+  background: #211a23f2;
+  color: var(--site-text);
+}

@@ -1,0 +1,70 @@
+name: Update search and deploy Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 17 * * *' # 00:17 tại Việt Nam, UTC+7
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  index:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out the static site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Test the search index
+        run: node --test tools/search.test.mjs
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+
+      - name: Generate the search index
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_OWNER: ${{ github.repository_owner }}
+        run: |
+          site="$RUNNER_TEMP/crepmc-site"
+          mkdir -p "$site"
+          git archive HEAD | tar --exclude=.github --exclude=tools --exclude=README.md -xf - -C "$site"
+          node tools/build-search.mjs --site "$site"
+
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: ${{ runner.temp }}/crepmc-site
+
+  deploy:
+    needs: index
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

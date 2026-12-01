@@ -12,9 +12,9 @@
 
   <title>Góc viết · CrepMC</title>
 
-  <link rel="icon" href="../Favicon.jpg" type="image/jpeg" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="script.js" defer></script>
+  <link rel="icon" href="../assets/images/favicon.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="../assets/css/blog.css" />
+  <script type="module" src="../assets/js/blog.js"></script>
 </head>
 
 <body>
@@ -45,6 +45,12 @@
       <a href="#ve-toi">Về tôi</a>
       <a href="../">Trang chủ ↗</a>
     </nav>
+
+    <form class="blog-header-search" action="/Search/" method="get" role="search" aria-label="Tìm kiếm toàn site">
+      <label class="sr-only" for="blog-header-query">Tìm bài viết hoặc dự án</label>
+      <input id="blog-header-query" name="q" type="search" placeholder="Tìm trên site…" maxlength="120" />
+      <button type="submit">Tìm</button>
+    </form>
 
     <button
       class="icon-button"
