@@ -1,6 +1,7 @@
 const dialog = document.getElementById('intro-dialog');
 const video = document.getElementById('intro-video');
 const loader = document.getElementById('intro-loader');
+const fade = document.getElementById('intro-fade');
 const skip = document.getElementById('intro-skip');
 const progress = document.getElementById('intro-progress');
 const percent = document.getElementById('intro-percent');
@@ -95,7 +96,12 @@ async function playIntro() {
       dismiss();
     }, { signal });
     video.addEventListener('error', dismiss, { signal });
-    video.addEventListener('ended', dismiss, { signal });
+    video.addEventListener('ended', () => {
+      // Place the white cover before closing the dialog in the same frame.
+      fade.addEventListener('animationend', () => { fade.hidden = true; }, { once: true });
+      fade.hidden = false;
+      dismiss();
+    }, { once: true, signal });
     window.addEventListener('pagehide', dismiss, { signal });
 
     dialog.showModal();

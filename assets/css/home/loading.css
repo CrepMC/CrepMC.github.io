@@ -97,3 +97,21 @@ html:has(.intro-dialog[open]) {
 .intro-skip:hover {
   background: #443449;
 }
+
+.intro-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: white;
+  pointer-events: none;
+  animation: intro-fade-out 3s ease forwards;
+}
+
+@keyframes intro-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-fade { display: none; }
+}
