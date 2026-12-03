@@ -21,27 +21,21 @@
     linear-gradient(#debfa0 9%, #a58480 56%, #4c364b 80%);
 }
 
-.hero-leaves i {
+.leaf-scene {
   position: absolute;
-  left: var(--x, 50%);
-  top: 0;
-  width: 18px;
-  height: 18px;
-  background: url("../images/leaf.svg") center / contain no-repeat;
-  opacity: .68;
-  animation: leaf-drift var(--duration, 15s) linear var(--delay, 0s) infinite;
+  inset: 0;
+  perspective: 400px;
+  transform-style: preserve-3d;
 }
 
-.hero-leaves i:nth-child(1) { --x: 50%; --delay: -9s; }
-.hero-leaves i:nth-child(2) { --x: 66%; --delay: -4s; --duration: 17s; }
-.hero-leaves i:nth-child(3) { --x: 78%; --delay: -12s; --duration: 18s; }
-.hero-leaves i:nth-child(4) { --x: 89%; --delay: -6s; --duration: 13s; }
-.hero-leaves i:nth-child(5) { --x: 94%; --delay: -10s; --duration: 16s; }
-.hero-leaves i:nth-child(6) { --x: 103%; --delay: -2s; --duration: 15s; }
-
-@keyframes leaf-drift {
-  from { transform: translate(25px, -50px) rotate(0); }
-  to { transform: translate(-12vw, calc(100lvh + 48px)) rotate(380deg); }
+.falling-leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: url("../images/leaf.svg") center / contain no-repeat;
+  backface-visibility: visible;
 }
 
 .hero-inner {
