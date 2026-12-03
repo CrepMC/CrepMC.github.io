@@ -8,6 +8,7 @@
   <title>CrepMC · Home</title>
   <link rel="icon" href="/assets/images/favicon.jpg" type="image/jpeg" />
   <link rel="stylesheet" href="/assets/css/site.css" />
+  <link rel="stylesheet" href="/assets/css/hero.css" />
   <link rel="stylesheet" href="/assets/css/home/page.css" />
   <link rel="stylesheet" href="/assets/css/home/loading.css" />
   <link rel="stylesheet" href="/assets/css/search-suggestions.css" />
@@ -42,25 +43,25 @@
     </div>
   </header>
 
-  <main id="main-content" class="home-main" tabindex="-1">
-    <div class="home-landscape" aria-hidden="true"></div>
-    <div class="home-leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <main id="main-content" class="home-main landscape-hero" tabindex="-1">
+    <div class="hero-landscape" aria-hidden="true"></div>
+    <div class="hero-leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-    <div class="site-frame home-hero">
-      <section class="home-intro" aria-labelledby="home-title">
+    <div class="site-frame hero-inner">
+      <section class="hero-copy" aria-labelledby="home-title">
         <h1 id="home-title">Hi <em>guys!</em></h1>
-        <p class="home-description">
+        <p class="hero-description">
           I like programming, games, and building things I'd want to use.
           This is where I share my projects and what I learn along the way.
         </p>
-        <div class="home-actions">
+        <div class="hero-actions">
           <a class="site-button button-accent" href="/blog/">Read the blog <span aria-hidden="true">↗</span></a>
           <a class="site-button button-subtle" href="/Search/?scope=projects">Explore projects <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
       <section
-        class="profile-panel" id="lien-he" aria-labelledby="profile-name"
+        class="hero-panel" id="lien-he" aria-labelledby="profile-name"
         data-discord-id="983034809792233482"
         data-discord-endpoint="https://api.lanyard.rest/v1/users/983034809792233482"
       >
@@ -86,7 +87,7 @@
         </ul>
         <div class="profile-contact">
           <h3>Contact</h3>
-          <ul>
+          <ul class="hero-panel-links">
             <li><a href="https://discord.com/users/983034809792233482">Discord <span aria-hidden="true">↗</span></a></li>
             <li><a href="https://github.com/CrepMC">GitHub <span aria-hidden="true">↗</span></a></li>
           </ul>

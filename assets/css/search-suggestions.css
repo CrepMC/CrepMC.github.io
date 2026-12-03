@@ -8,10 +8,10 @@
   inset: calc(100% + .45rem) 0 auto;
   min-width: min(15rem, 100%);
   padding: .3rem;
-  border: 1px solid var(--line, #705c726e);
+  border: 1px solid var(--site-line);
   border-radius: .68rem;
-  background: var(--panel, #302735);
-  color: var(--text, #fff7ea);
+  background: #302735;
+  color: var(--site-text);
   box-shadow: 0 .65rem 1.65rem #18111d50;
   font-size: .85rem;
 }
@@ -36,12 +36,12 @@
 
 .search-popover [role="option"]:hover,
 .search-popover [role="option"][aria-selected="true"] {
-  background: color-mix(in srgb, var(--accent, #f3d9a5) 15%, transparent);
+  background: color-mix(in srgb, var(--site-gold) 15%, transparent);
 }
 
 .search-popover small,
 .search-popover p {
-  color: var(--muted, #d2c5cf);
+  color: var(--site-muted);
   font-size: .78rem;
 }
 

@@ -1,4 +1,4 @@
-/* Khung dùng chung cho trang chủ và trang tìm kiếm. */
+/* Shared layout for the home, blog, and search pages. */
 :root {
   --site-ink: #211a23;
   --site-line: #e6d9ed26;

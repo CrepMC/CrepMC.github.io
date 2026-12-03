@@ -1,0 +1,157 @@
+.landscape-hero {
+  position: relative;
+  isolation: isolate;
+  background: #4c364b;
+}
+
+.hero-landscape,
+.hero-leaves {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-landscape {
+  background:
+    linear-gradient(90deg, #201721f5 0%, #2b202df0 22%, #342539ba 49%, #34263922 100%),
+    linear-gradient(0deg, #21182382, #31253600 60%),
+    url("../images/landscape.png") center 53% / cover no-repeat,
+    linear-gradient(#debfa0 9%, #a58480 56%, #4c364b 80%);
+}
+
+.hero-leaves i {
+  position: absolute;
+  left: var(--x, 50%);
+  top: 0;
+  width: 18px;
+  height: 18px;
+  background: url("../images/leaf.svg") center / contain no-repeat;
+  opacity: .68;
+  animation: leaf-drift var(--duration, 15s) linear var(--delay, 0s) infinite;
+}
+
+.hero-leaves i:nth-child(1) { --x: 50%; --delay: -9s; }
+.hero-leaves i:nth-child(2) { --x: 66%; --delay: -4s; --duration: 17s; }
+.hero-leaves i:nth-child(3) { --x: 78%; --delay: -12s; --duration: 18s; }
+.hero-leaves i:nth-child(4) { --x: 89%; --delay: -6s; --duration: 13s; }
+.hero-leaves i:nth-child(5) { --x: 94%; --delay: -10s; --duration: 16s; }
+.hero-leaves i:nth-child(6) { --x: 103%; --delay: -2s; --duration: 15s; }
+
+@keyframes leaf-drift {
+  from { transform: translate(25px, -50px) rotate(0); }
+  to { transform: translate(-12vw, calc(100lvh + 48px)) rotate(380deg); }
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 20.25rem);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding-block: clamp(4rem, 10vh, 7.75rem);
+}
+
+.hero-copy h1 {
+  margin: 0;
+  color: var(--site-text);
+  font-size: clamp(2.95rem, 7vw, 6rem);
+  font-weight: 760;
+  letter-spacing: -.07em;
+  line-height: .99;
+}
+
+.hero-copy h1 em {
+  color: var(--site-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.07em;
+}
+
+.hero-description {
+  max-width: 30rem;
+  margin: 1.4rem 0 0;
+  color: #f6e8df;
+  font-size: clamp(.975rem, 1.5vw, 1.08rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.7rem;
+}
+
+.site a.button-accent {
+  background: var(--site-gold);
+  color: var(--site-ink);
+}
+
+.site a.button-subtle {
+  background: #2a212cec;
+  border-color: #f1ddec50;
+  color: var(--site-text);
+}
+
+.hero-panel {
+  padding: clamp(1.15rem, 3vw, 1.6rem);
+  border: 1px solid #fae7d34a;
+  border-radius: 1.25rem;
+  background: #281e2aef;
+  box-shadow: 0 1.25rem 4.4rem #21162459;
+  scroll-margin-top: 1.25rem;
+}
+
+.hero-panel:target {
+  border-color: var(--site-gold);
+}
+
+.hero-panel-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.hero-panel-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem;
+  padding: .55rem .64rem;
+  border-radius: .48rem;
+  background: #ffffff0b;
+  font-size: .85rem;
+}
+
+.hero-panel-links a:hover,
+.hero-panel-links a span {
+  color: var(--site-gold);
+}
+
+@media (max-width: 47rem) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.35rem;
+    padding-block: 3.65rem 3rem;
+  }
+
+  .hero-panel {
+    width: min(100%, 24rem);
+  }
+
+  .hero-landscape {
+    background:
+      linear-gradient(105deg, #261b27ed, #39293c9c 72%),
+      linear-gradient(0deg, #2118239e, #31253600 76%),
+      url("../images/landscape.png") 61% center / cover no-repeat,
+      linear-gradient(#d4b89a, #4c364b);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-leaves {
+    display: none;
+  }
+}

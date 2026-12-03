@@ -421,19 +421,8 @@ import { POSTS } from './blog-posts.js';
 
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
+    $('#theme').textContent = theme === 'dark' ? 'Light theme' : 'Dark theme';
 
-    $('#theme').setAttribute(
-      'aria-label',
-      theme === 'dark'
-        ? 'Switch to light theme'
-        : 'Switch to dark theme'
-    );
-
-    document.querySelector(
-      'meta[name="theme-color"]'
-    ).content = theme === 'dark'
-      ? '#141718'
-      : '#f1eee5';
   }
 
   setTheme(
