@@ -24,6 +24,50 @@ html[data-theme="light"] {
   --line: #5b3b5029;
   --accent: #764d64;
   --ink: #fff;
+  --site-ink: var(--panel);
+  --site-line: var(--line);
+  --site-text: var(--text);
+  --site-muted: var(--muted);
+  --site-gold: var(--accent);
+}
+
+html[data-theme="light"] {
+  .hero-landscape {
+    background-image:
+      linear-gradient(90deg, #f4efe6fa, #f4efe6ed 36%, #f4efe6ab 78%, #f4efe64d),
+      linear-gradient(0deg, #f4efe6b3, transparent 68%),
+      url("../images/landscape.png"),
+      linear-gradient(#f3dfbd, #e4d5db);
+  }
+
+  .hero-description {
+    color: #493e46;
+  }
+
+  .hero-panel {
+    background: #fffaf5f2;
+    border-color: var(--line);
+    box-shadow: 0 1.25rem 3rem #593b501b;
+  }
+
+  .header-search,
+  .hero-panel-links a {
+    background: var(--soft);
+  }
+
+  .header-search input::placeholder {
+    color: var(--muted);
+  }
+
+  .search-popover,
+  .site a.button-subtle {
+    background: var(--panel);
+    border-color: var(--line);
+  }
+
+  .site a.button-accent {
+    color: var(--ink);
+  }
 }
 
 .site.blog-page {

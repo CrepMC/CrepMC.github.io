@@ -422,6 +422,7 @@ import { POSTS } from './blog-posts.js';
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
     $('#theme').textContent = theme === 'dark' ? 'Light theme' : 'Dark theme';
+    $('meta[name="theme-color"]').content = theme === 'dark' ? '#211a23' : '#fffaf5';
 
   }
 
